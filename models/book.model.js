@@ -1,0 +1,14 @@
+const { pgTable, uuid, varchar, text, index } = require("drizzle-orm/pg-core");
+const { sql } = require("drizzle-orm");
+const authorsTable = require("./author.model");
+
+const booksTable = pgTable("books", {
+  id: uuid().primaryKey().defaultRandom(),
+  title: varchar({ length: 150 }).notNull(),
+  description: text(),
+  authorId: uuid()
+    .references(() => authorsTable.id)
+    .notNull(),
+});
+
+module.exports = booksTable;
